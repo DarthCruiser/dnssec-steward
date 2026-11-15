@@ -30,9 +30,9 @@
    "n": 4,
    "title": "Steward installer",
    "pass": "A Steward builds from the image on a clean node, on either CPU architecture",
-   "done": false,
-   "date": null,
-   "evidence": null
+   "done": true,
+   "date": "15 Nov 2026",
+   "evidence": "A Steward builds from the image on a clean node, on both CPU architectures. arm64 (Mac mini, Apple M4 Pro) and amd64 (ns2mac, Intel i7): each image built from the verified live Steward (208 files, every pinned one matching), with a wheelhouse proven by an offline install with every hash required (arm64 built on the home Steward, amd64 on the standby), PowerDNS-Admin and Debian 13's cloud disk checked by hash, and a byte-compared Fusion disk. On a clean VM, untouched, the first boot installed Steward in under 90 seconds (exit 0); owner registration with the one-time setup code and first-run setup created new clusters (notzone-reg-20261115, forks-20261115) shown in the new interface; Steward's own test suite passed on each new machine (105 tests, OK), all services active, no restarts. Faults found and fixed on the way: filenames on the seed disk, account IDs on the official image, services not restarted after configuring, first-run inside the writer lease (7.17), an empty membership crashing start-up (7.18), Porkbun tests taking real writer leases (7.19)."
   },
   {
    "n": 5,
