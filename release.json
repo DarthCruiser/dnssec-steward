@@ -1,94 +1,94 @@
 {
- "release": "1.0",
- "why": "DNSSEC Steward is one end-to-end workflow, not a set of independent modules. It ships only when the whole workflow is proven from a clean install, under regression testing.",
- "gates": [
-  {
-   "n": 1,
-   "title": "Failover drill",
-   "pass": "Forced promotion and rejoin pass, with the time to signing measured",
-   "done": true,
-   "date": "11 Nov 2026",
-   "evidence": "Forced promotion to signer2 committed in 34 s; a NOTIFY then brought ns1, ns2 and ns3 up to date in 1 s; ns1 and ns3 rejoined, ns3's own signing discarded; zone-reg.net validated throughout. Found and fixed on the way: standby user IDs, the signer profile, a leftover agent holding signer2's database, signer2's notification source, catalog thaw, and NOTIFY refused at forwarded ports since 4.22."
-  },
-  {
-   "n": 2,
-   "title": "Failback",
-   "pass": "Signing returns home through the normal, receipt-based handoff",
-   "done": true,
-   "date": "12 Nov 2026",
-   "evidence": "Signing returned to ns3 at epoch 10 through the receipt-based handoff; all four servers in step; ns2 now follows ns3 by notification (first time since 4.22). Found and fixed on the way: replica database installed beside a stale journal (recovered intact), the forced path's missing confirm step, the handover probe still using retired .195 and probing a same-site signer, a variable shadowing in 7.0's probe patch, the repoint check for four-member clusters, and secondaries lagging after the weekly serial tick."
-  },
-  {
-   "n": 3,
-   "title": "Open items closed",
-   "pass": "Build queue uniqueness rule aligned; the two readiness copies reconciled",
-   "done": true,
-   "date": "12 Nov 2026",
-   "evidence": "Release 7.3: the build queue no longer treats a shared public address as a conflict, so two servers can be built at one site (hostname, LAN and installation addresses stay unique; 5 tests). The dead application copy of the readiness verdict was removed, and the live library copy, which every service loads, now has 11 tests. 42 tests passed on Steward; both Stewards proven to hold the same manifest."
-  },
-  {
-   "n": 4,
-   "title": "Steward installer",
-   "pass": "A Steward builds from the image on a clean node, on either CPU architecture",
-   "done": true,
-   "date": "15 Nov 2026",
-   "evidence": "A Steward builds from the image on a clean node, on both CPU architectures. arm64 (Mac mini, Apple M4 Pro) and amd64 (ns2mac, Intel i7): each image built from the verified live Steward (208 files, every pinned one matching), with a wheelhouse proven by an offline install with every hash required (arm64 built on the home Steward, amd64 on the standby), PowerDNS-Admin and Debian 13's cloud disk checked by hash, and a byte-compared Fusion disk. On a clean VM, untouched, the first boot installed Steward in under 90 seconds (exit 0); owner registration with the one-time setup code and first-run setup created new clusters (notzone-reg-20261115, forks-20261115) shown in the new interface; Steward's own test suite passed on each new machine (105 tests, OK), all services active, no restarts. Faults found and fixed on the way: filenames on the seed disk, account IDs on the official image, services not restarted after configuring, first-run inside the writer lease (7.17), an empty membership crashing start-up (7.18), Porkbun tests taking real writer leases (7.19)."
-  },
-  {
-   "n": 5,
-   "title": "Site data separated from code",
-   "pass": "Addresses, credentials and registrar settings are configuration; nothing of this cluster is in the repository",
-   "done": true,
-   "date": "13 Nov 2026",
-   "evidence": "Releases 7.4 to 7.5d: this installation's names, sites and probe zone are settings (site.json); the routing address is checked for shape; the cluster identifier comes from the manifest; roles are derived from the topology (the probe source resolves to ns2, as before); built-in fallbacks, the founding ns3 bootstrap, ns1's dead certificate files and two migration tools are removed; 201 old backup copies moved out of the code folders. A scan of every code file finds no site data: home 0 of 108 files, standby 0 of 5. Behaviour proven unchanged at each step; both Stewards hold the same manifest."
-  },
-  {
-   "n": 6,
-   "title": "eng.quest live",
-   "pass": "eng.quest signed by Steward with its DS at .quest placed through Porkbun's API; a child name.eng.quest delegated and signed, with its DS placed through the eng.quest API, and the continual DNSSEC check running with its notices and suspension page",
-   "done": false,
-   "date": null,
-   "evidence": null
-  },
-  {
-   "n": 7,
-   "title": "Clean-room install",
-   "pass": "A fresh lab cluster, built only from the repository, signs lab.eng.quest end to end with a public chain of trust",
-   "done": false,
-   "date": null,
-   "evidence": null
-  },
-  {
-   "n": 8,
-   "title": "Full regression on the lab",
-   "pass": "Build, join, swap, unpublish, rollover, handoff, failover, rejoin and failback all pass in one run",
-   "done": false,
-   "date": null,
-   "evidence": null
-  },
-  {
-   "n": 9,
-   "title": "Documentation",
-   "pass": "Install, operate, recover, and the architecture",
-   "done": false,
-   "date": null,
-   "evidence": null
-  },
-  {
-   "n": 10,
-   "title": "Security and licence review",
-   "pass": "No secrets in the history, dependencies pinned, licence chosen",
-   "done": false,
-   "date": null,
-   "evidence": null
-  },
-  {
-   "n": 11,
-   "title": "Tag 1.0",
-   "pass": "Signed release files with checksums",
-   "done": false,
-   "date": null,
-   "evidence": null
-  }
- ]
+  "release": "1.0",
+  "why": "DNSSEC Steward is one end-to-end workflow, not a set of independent modules. It ships only when the whole workflow is proven from a clean install, under regression testing.",
+  "gates": [
+    {
+      "n": 1,
+      "title": "Failover drill",
+      "pass": "Forced promotion and rejoin pass, with the time to signing measured",
+      "done": true,
+      "date": "11 Nov 2026",
+      "evidence": "Forced promotion to signer2 committed in 34 s; a NOTIFY then brought ns1, ns2 and ns3 up to date in 1 s; ns1 and ns3 rejoined, ns3's own signing discarded; zone-reg.net validated throughout. Found and fixed on the way: standby user IDs, the signer profile, a leftover agent holding signer2's database, signer2's notification source, catalog thaw, and NOTIFY refused at forwarded ports since 4.22."
+    },
+    {
+      "n": 2,
+      "title": "Failback",
+      "pass": "Signing returns home through the normal, receipt-based handoff",
+      "done": true,
+      "date": "12 Nov 2026",
+      "evidence": "Signing returned to ns3 at epoch 10 through the receipt-based handoff; all four servers in step; ns2 now follows ns3 by notification (first time since 4.22). Found and fixed on the way: replica database installed beside a stale journal (recovered intact), the forced path's missing confirm step, the handover probe still using retired .195 and probing a same-site signer, a variable shadowing in 7.0's probe patch, the repoint check for four-member clusters, and secondaries lagging after the weekly serial tick."
+    },
+    {
+      "n": 3,
+      "title": "Open items closed",
+      "pass": "Build queue uniqueness rule aligned; the two readiness copies reconciled",
+      "done": true,
+      "date": "12 Nov 2026",
+      "evidence": "Release 7.3: the build queue no longer treats a shared public address as a conflict, so two servers can be built at one site (hostname, LAN and installation addresses stay unique; 5 tests). The dead application copy of the readiness verdict was removed, and the live library copy, which every service loads, now has 11 tests. 42 tests passed on Steward; both Stewards proven to hold the same manifest."
+    },
+    {
+      "n": 4,
+      "title": "Steward installer",
+      "pass": "A Steward builds from the image on a clean node, on either CPU architecture",
+      "done": true,
+      "date": "15 Nov 2026",
+      "evidence": "A Steward builds from the image on a clean node, on both CPU architectures. arm64 (Mac mini, Apple M4 Pro) and amd64 (ns2mac, Intel i7): each image built from the verified live Steward (208 files, every pinned one matching), with a wheelhouse proven by an offline install with every hash required (arm64 built on the home Steward, amd64 on the standby), PowerDNS-Admin and Debian 13's cloud disk checked by hash, and a byte-compared Fusion disk. On a clean VM, untouched, the first boot installed Steward in under 90 seconds (exit 0); owner registration with the one-time setup code and first-run setup created new clusters (notzone-reg-20261115, forks-20261115) shown in the new interface; Steward's own test suite passed on each new machine (105 tests, OK), all services active, no restarts. Faults found and fixed on the way: filenames on the seed disk, account IDs on the official image, services not restarted after configuring, first-run inside the writer lease (7.17), an empty membership crashing start-up (7.18), Porkbun tests taking real writer leases (7.19)."
+    },
+    {
+      "n": 5,
+      "title": "Site data separated from code",
+      "pass": "Addresses, credentials and registrar settings are configuration; nothing of this cluster is in the repository",
+      "done": true,
+      "date": "13 Nov 2026",
+      "evidence": "Releases 7.4 to 7.5d: this installation's names, sites and probe zone are settings (site.json); the routing address is checked for shape; the cluster identifier comes from the manifest; roles are derived from the topology (the probe source resolves to ns2, as before); built-in fallbacks, the founding ns3 bootstrap, ns1's dead certificate files and two migration tools are removed; 201 old backup copies moved out of the code folders. A scan of every code file finds no site data: home 0 of 108 files, standby 0 of 5. Behaviour proven unchanged at each step; both Stewards hold the same manifest."
+    },
+    {
+      "n": 6,
+      "title": "eng.quest live",
+      "pass": "eng.quest signed by Steward, with its DS at .quest placed through Porkbun's API; Steward places a child zone's DS through the eng.quest registry's API, and offers any zone's DS for pasting at its parent by hand. The registry itself (registration, the hourly DNSSEC check, notices and suspension) is a separate project with its own milestones.",
+      "done": false,
+      "date": null,
+      "evidence": null
+    },
+    {
+      "n": 7,
+      "title": "Clean-room install",
+      "pass": "A fresh lab cluster, built only from the repository, signs lab.eng.quest end to end with a public chain of trust",
+      "done": false,
+      "date": null,
+      "evidence": null
+    },
+    {
+      "n": 8,
+      "title": "Full regression on the lab",
+      "pass": "Build, join, swap, unpublish, rollover, handoff, failover, rejoin and failback all pass in one run",
+      "done": false,
+      "date": null,
+      "evidence": null
+    },
+    {
+      "n": 9,
+      "title": "Documentation",
+      "pass": "Install, operate, recover, and the architecture",
+      "done": false,
+      "date": null,
+      "evidence": null
+    },
+    {
+      "n": 10,
+      "title": "Security and licence review",
+      "pass": "No secrets in the history, dependencies pinned, licence chosen",
+      "done": false,
+      "date": null,
+      "evidence": null
+    },
+    {
+      "n": 11,
+      "title": "Tag 1.0",
+      "pass": "Signed release files with checksums",
+      "done": false,
+      "date": null,
+      "evidence": null
+    }
+  ]
 }
