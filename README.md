@@ -2,17 +2,19 @@
 
 Unattended DNSSEC on disposable Linux VMs, run across geo-dispersed Mac minis.
 
-**The storyboard:** [zone-reg.com](https://zone-reg.com) tells the whole story as an A0 engineering board: the threat, the adoption data, the root cause, the design, the measured results (live), the risks met and the standards they became.
+**The storyboard:** [zone-reg.com/steward](https://zone-reg.com/steward/) tells the whole story as an A0 engineering board: the threat, the adoption data, the root cause, the design, the measured results (live), the risks met and the standards they became. Its sibling, the [Smart Registrar](https://github.com/DarthCruiser/smart-registrar), has its own board at [zone-reg.com/smartregistrar](https://zone-reg.com/smartregistrar/).
 
-## eng.quest
+## eng.quest and the Smart Registrar
 
-Free community names, designed to ensure DNSSEC is implemented at all times. eng.quest itself is signed by Steward, with its DS at .quest placed through Porkbun's API. Every name such as `name.eng.quest` must be signed with DNSSEC, either by the registrant's own systems or by us with DNSSEC Steward. Registrants place their DS record by pasting it into the eng.quest interface or through the eng.quest API. Every name is checked continually: a name whose chain of trust fails gets an email, then a reminder 24 hours later, and 24 hours after that it points to a page explaining that it is unavailable, until it is fixed. Details at [nic.eng.quest](https://nic.eng.quest/).
+Free names under eng.quest are issued by the [Smart Registrar](https://github.com/DarthCruiser/smart-registrar), a separate project with its own design, gates and board. It gives names away on one condition, that they stay DNSSEC-signed, and checks every name every hour, however it is signed.
+
+Steward's part, and gate 6 below, is that of a client, as with any registrar: to sign eng.quest itself, with its DS at .quest placed through Porkbun's API; for a name connected to Steward, to sign the zone and place its DS through the registrar's API; and for any zone whose parent has no API, to show the DS for pasting by hand. Already working today: a zone created in PowerDNS-Admin with DNSSEC switched on is taken over by Steward automatically.
 
 ## Why there are no release files yet
 
 DNSSEC Steward is one end-to-end workflow, not a set of independent modules. The signer, the secondaries, the registrar, the standby and the control plane only work safely together. A part released on its own, or a whole that has not been proven end to end, risks the one failure DNSSEC does not forgive: domains that disappear.
 
-So release 1.0 waits for the whole workflow to be proven from a clean install, under regression testing. The gates are in [`release.json`](release.json); each is ticked by a commit when it passes, so this repository's history is the record. The board at [zone-reg.com](https://zone-reg.com) reads the same file live (panel 10).
+So release 1.0 waits for the whole workflow to be proven from a clean install, under regression testing. The gates are in [`release.json`](release.json); each is ticked by a commit when it passes, so this repository's history is the record. The board at [zone-reg.com/steward](https://zone-reg.com/steward/) reads the same file live (panel 10).
 
 | # | Gate | Passing means |
 |---|---|---|
@@ -21,7 +23,7 @@ So release 1.0 waits for the whole workflow to be proven from a clean install, u
 | 3 | Open items closed | Build queue uniqueness rule aligned; the two readiness copies reconciled |
 | 4 | Steward installer | A Steward builds from the image on a clean node, on either CPU architecture |
 | 5 | Site data separated from code | Addresses, credentials and registrar settings are configuration; nothing of this cluster is in the repository |
-| 6 | eng.quest live | eng.quest signed by Steward with its DS at .quest placed through Porkbun's API; a child name.eng.quest delegated and signed, with its DS placed through the eng.quest API, and the continual DNSSEC check running with its notices and suspension page |
+| 6 | eng.quest live | eng.quest signed by Steward, with its DS at .quest placed through Porkbun's API; Steward places a child zone's DS through the eng.quest registry's API, and offers any zone's DS for pasting at its parent by hand. The registry itself (registration, the hourly DNSSEC check, notices and suspension) is a separate project with its own milestones. |
 | 7 | Clean-room install | A fresh lab cluster, built only from the repository, signs lab.eng.quest end to end with a public chain of trust |
 | 8 | Full regression on the lab | Build, join, swap, unpublish, rollover, handoff, failover, rejoin and failback all pass in one run |
 | 9 | Documentation | Install, operate, recover, and the architecture |
