@@ -4,11 +4,17 @@ Unattended DNSSEC on disposable Linux VMs, run across geo-dispersed Mac minis.
 
 **The storyboard:** [zone-reg.com/steward](https://zone-reg.com/steward/) tells the whole story as an A0 engineering board: the threat, the adoption data, the root cause, the design, the measured results (live), the risks met and the standards they became. Its sibling, the [Smart Registrar](https://github.com/DarthCruiser/smart-registrar), has its own board at [zone-reg.com/smartregistrar](https://zone-reg.com/smartregistrar/).
 
+**Today:** stable in production at home, signing 42 zones, eng.quest among them, with every one verified and Steward's own checks passing every minute. Six of the eleven gates to 1.0 have passed.
+
 ## eng.quest and the Smart Registrar
 
 Free names under eng.quest are issued by the [Smart Registrar](https://github.com/DarthCruiser/smart-registrar), a separate project with its own design, gates and board. It gives names away on one condition, that they stay DNSSEC-signed, and checks every name every hour, however it is signed.
 
-Steward's part, and gate 6 below, is that of a client, as with any registrar: to sign eng.quest itself, with its DS at .quest placed through Porkbun's API; for a name connected to Steward, to sign the zone and place its DS through the registrar's API; and for any zone whose parent has no API, to show the DS for pasting by hand. Already working today: a zone created in PowerDNS-Admin with DNSSEC switched on is taken over by Steward automatically.
+Steward's part, and gate 6 below, is that of a client, as with any registrar: to sign eng.quest itself, with its DS at .quest placed through Porkbun's API; for a name connected to Steward, to sign the zone and place its DS through the registrar's API; and for any zone whose parent has no API, to show the DS for pasting by hand. A zone created in PowerDNS-Admin with DNSSEC switched on is taken over by Steward automatically.
+
+## Learn it: the DNSSEC Academy
+
+The [DNSSEC Academy](https://academy.eng.quest/) explains what DNSSEC does, how Steward keeps names signed, and how to sign your own: three parts, each a video, the key points and a quiz. Pass parts 1 and 2 and you can claim an eng.quest name, signed by Steward free for three months while you build your own signing. More videos on DNSSEC, Steward and the registry are on the way, and the builds themselves are streamed on YouTube at [@e-businesshosting](https://www.youtube.com/@e-businesshosting), kept in the DNSSEC playlist.
 
 ## Why there are no release files yet
 

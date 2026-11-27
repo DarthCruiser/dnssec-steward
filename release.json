@@ -46,9 +46,9 @@
       "n": 6,
       "title": "eng.quest live",
       "pass": "eng.quest signed by Steward, with its DS at .quest placed through Porkbun's API; Steward places a child zone's DS through the eng.quest registry's API, and offers any zone's DS for pasting at its parent by hand. The registry itself (registration, the hourly DNSSEC check, notices and suspension) is a separate project with its own milestones.",
-      "done": false,
-      "date": null,
-      "evidence": null
+      "done": true,
+      "date": "27 Nov 2026",
+      "evidence": "Checked from outside on 27 Nov 2026 with Cloudflare 1.1.1.1 and Google 8.8.8.8: eng.quest's DS (key tag 63083, algorithm 13, SHA-256) is published at .quest, and eng.quest's DS and DNSKEY both validate (AD) on both resolvers. Its first child, academy.eng.quest, has its own DS at eng.quest (key tag 15683) and validates on both; nic.eng.quest validates too. 42 of 42 production zones signed and verified, Steward's 18 of 18 checks passing."
     },
     {
       "n": 7,
