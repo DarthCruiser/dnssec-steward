@@ -6,11 +6,17 @@ Unattended DNSSEC on disposable Linux VMs, run across geo-dispersed Mac minis.
 
 **Today:** stable in production at home, signing 42 zones, eng.quest among them, with every one verified and Steward's own checks passing every minute. Six of the eleven gates to 1.0 have passed.
 
+## Next: failover by DNS
+
+Designed on 2 December 2026, for review: when a site goes down, every name served from both sites resolves to the other within seconds, with no signer and no person involved. A small edge zone is served by ns1 and ns2 as their own copies, sharing one key; in it, each name is a PowerDNS LUA record that each nameserver answers from its own checks of both sites, signing as it answers, with a 10-second TTL. Every other zone keeps the hidden signer and presigned secondaries. Steward refuses native zones and LUA records today, so the edge zone gets its own reviewed path, and its own checks in readiness, handoffs and the build centre.
+
 ## eng.quest and the Smart Registrar
 
 Free names under eng.quest are issued by the [Smart Registrar](https://github.com/DarthCruiser/smart-registrar), a separate project with its own design, gates and board. It gives names away on one condition, that they stay DNSSEC-signed, and checks every name every hour, however it is signed.
 
 Steward's part, and gate 6 below, is that of a client, as with any registrar: to sign eng.quest itself, with its DS at .quest placed through Porkbun's API; for a name connected to Steward, to sign the zone and place its DS through the registrar's API; and for any zone whose parent has no API, to show the DS for pasting by hand. A zone created in PowerDNS-Admin with DNSSEC switched on is taken over by Steward automatically.
+
+Since 1 December 2026, Steward also signs subscribers' own domains imported through the Smart Registrar (eNom and Porkbun), moving their nameservers and placing their DS; the registrar key is held only in Steward's encrypted store, for that one domain.
 
 ## Learn it: the DNSSEC Academy
 
