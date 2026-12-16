@@ -12,7 +12,32 @@ Hosting is still shaped by the limits of the 1990s: slow lines and scarce, expen
 
 Those limits have gone. A Mac mini on an ordinary 100 Mb/s line has more processing power, memory and storage than a pre-millennium data-centre cage, in a box about 13 cm square that uses about 5 W at idle. Few people set the two side by side, and we doubt an AI chatbot asked for hosting advice would offer this as an option.
 
-So DNSSEC Steward starts again from a freshly registered domain and decides the best next steps for that domain: signed from the first minute, every server a disposable VM replaced rather than repaired, and two Mac minis at two sites, each able to carry everything, with no rack, no CDN and no caching layers in front. The comparison is set out on sheet 13 of the [board](https://zone-reg.com/steward/) (revision M, 16 December 2026).
+So DNSSEC Steward starts again from a freshly registered domain and decides the best next steps for that domain: signed from the first minute, every server a disposable VM replaced rather than repaired, and two Mac minis at two sites, each able to carry everything, with no rack, no CDN and no caching layers in front. The comparison is set out on sheet 13 of the [board](https://zone-reg.com/steward/) (revision O, 16 December 2026).
+
+## Security at both sites, owned by Steward
+
+A risk review on 16 December 2026 found that neither site's gateway had a single per-visitor connection limit, and that ns1 and ns2 answered any source at any rate. The same day, both gateways gained:
+- per-visitor limits on every cluster forward, with the two sites' own addresses exempt;
+- the Spamhaus DROP list, dropping known criminal networks at the first packet.
+
+ns1 and ns2 also gained dnsdist in front of PowerDNS for DNS from outside the cluster. It blocks query floods for five minutes, refuses to amplify attacks on others, and still passes each visitor's real address to PowerDNS.
+
+Steward owns the checks. Every minute, each site's nameserver reports its own gateway and DNS guard, through a key that can run one report and nothing else, so no new ports were opened. Steward turns the counters into rates and learns each site's normal level. Its Gateways screen shows:
+- every security application in force;
+- when a site is under attack, what acted and what it dropped;
+- the impact on DNS.
+
+Each attack and each block is logged.
+
+A rebuilt nameserver installs its own guard: Steward holds each site's guard sealed and hands it over at commissioning. Steward runs three ways:
+
+| Steward runs | Domains managed in | Gateways and security seen in |
+|---|---|---|
+| On its own | Any DNS application | Steward's Gateways screen |
+| With PowerDNS-Admin, its harmonious twin | The latest PowerDNS-Admin, bundled as released | Steward's Gateways screen |
+| With the Smart Registrar | The registry's own PowerDNS-Admin | Steward's screen, and the registry's cluster page reading Steward's answer |
+
+The Smart Registrar may depend on Steward, never the reverse, so there is one checker, not two.
 
 ## Next: failover by DNS
 
