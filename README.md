@@ -6,6 +6,14 @@ Unattended DNSSEC on disposable Linux VMs, run across geo-dispersed Mac minis.
 
 **Today:** stable in production at home, signing 42 zones, eng.quest among them, with every one verified and Steward's own checks passing every minute. Six of the eleven gates to 1.0 have passed.
 
+## Why it is possible now
+
+Hosting is still shaped by the limits of the 1990s: slow lines and scarce, expensive data-centre space. Most of what followed has been the odd step forward and the occasional step sideways inside that shape, with "innovation" used because it is fashionable, often asked of tier 2 suppliers to cut costs.
+
+Those limits have gone. A Mac mini on an ordinary 100 Mb/s line has more processing power, memory and storage than a pre-millennium data-centre cage, in a box about 13 cm square that uses about 5 W at idle. Few people set the two side by side, and we doubt an AI chatbot asked for hosting advice would offer this as an option.
+
+So DNSSEC Steward starts again from a freshly registered domain and decides the best next steps for that domain: signed from the first minute, every server a disposable VM replaced rather than repaired, and two Mac minis at two sites, each able to carry everything, with no rack, no CDN and no caching layers in front. The comparison is set out on sheet 13 of the [board](https://zone-reg.com/steward/) (revision M, 16 December 2026).
+
 ## Next: failover by DNS
 
 Designed on 2 December 2026, for review: when a site goes down, every name served from both sites resolves to the other within seconds, with no signer and no person involved. A small edge zone is served by ns1 and ns2 as their own copies, sharing one key; in it, each name is a PowerDNS LUA record that each nameserver answers from its own checks of both sites, signing as it answers, with a 10-second TTL. Every other zone keeps the hidden signer and presigned secondaries. Steward refuses native zones and LUA records today, so the edge zone gets its own reviewed path, and its own checks in readiness, handoffs and the build centre.
